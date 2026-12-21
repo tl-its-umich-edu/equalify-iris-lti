@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   test:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/umich-main')
+if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/umich-main')
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
