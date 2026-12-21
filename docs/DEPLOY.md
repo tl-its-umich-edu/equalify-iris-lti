@@ -26,7 +26,8 @@ cp .env.example .env
 
 The `umich-main` branch publishes its container to GHCR with the tag
 `umich-latest`. Manual releases from its Docker workflow use tags such as
-`umich-2026.1.0`, separate from the main branch's image tags.
+`umich-2026.1.0`, separate from the main branch's image tags. Select
+`umich-main` when running that workflow manually.
 
 ## 2. Choose your Iris
 

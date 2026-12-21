@@ -17,15 +17,24 @@ concurrency:
   queue: max
 
 jobs:
+  reject-invalid-ref:
+    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/umich-main'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::Manual UMich releases must run from umich-main."
+          exit 1
+
   test:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/umich-main')
+    if: github.event_name == 'pull_request' || ((github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref == 'refs/heads/umich-main')
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
 
   build:
     needs: test
-    if: ${{ !cancelled() && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
+    if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/umich-main') && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
